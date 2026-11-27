@@ -1,0 +1,49 @@
+from pathlib import Path
+import os
+import re
+import shutil
+
+global PSP
+PSP = False
+
+if __name__ == "__main__":
+	print("Woah! Don't run me directly!")
+	
+def convertVideo(fName):
+	
+	#fName = re.sub(r"\s+", "_", fName)
+	os.system("ffmpeg -i {0} -y -vcodec libx264 -b:v 500k -vf scale=w=480:h=272:force_original_aspect_ratio=decrease -profile:v main -level:v 2.1 -x264-params ref=3:bframes=1 -acodec aac -b:a 128k -ac 2 -r 30 OUTPUT.mp4".format(fName))
+	
+	print("\nFile converted\n")
+	
+	convFile = "OUTPUT.mp4"
+	if os.path.isfile(convFile):
+		print(fName)
+		print(convFile)
+		index = fName.find(".mp4")
+		newName = fName[:index]
+		print(newName)
+		newName = newName + "_converted.mp4"
+		print(newName)
+		sep = '/'
+		newName = newName.split(sep)[-1]
+		print(newName)
+		os.rename ("OUTPUT.mp4", newName)
+		print("\nFilename sanitized\n")
+	
+	try:
+		pspName = '/media/disk/VIDEO'
+		psPath = Path(pspName)
+		if psPath.exists():
+			PSP = True
+			shutil.move(newName, psPath)
+		
+		returnValue()
+			
+	except:
+		PSP = False
+		print("Failed to find PSP filesystem. Converted file is in program folder. \n")
+		returnValue()
+
+def returnValue():
+	return PSP
