@@ -37,13 +37,16 @@ def convertVideo(fName):
 		if psPath.exists():
 			PSP = True
 			shutil.move(newName, psPath)
-		
-		returnValue()
+		else:
+			print("Failed to find PSP filesystem. Converted file is in program folder. \n")
 			
-	except:
+		return returnValue()
+			
+	except Exception as e:
+		print ("except version:", e, "\n")
 		PSP = False
 		print("Failed to find PSP filesystem. Converted file is in program folder. \n")
-		returnValue()
+		return returnValue()
 
 def returnValue():
 	return PSP
