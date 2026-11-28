@@ -1,6 +1,7 @@
 import sys
 import converter
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap, QPalette
 from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QDialog, QDialogButtonBox, QFileDialog, QGridLayout, QVBoxLayout, QWidget, QLabel, QProgressBar
 
 class MainMenu(QMainWindow):
@@ -8,6 +9,9 @@ class MainMenu(QMainWindow):
 	def __init__(self):
 		super().__init__()
 		self.setWindowTitle("PSP MOVIE TOOL")
+		
+		# TODO: add background image
+		#self.setStyleSheet("background-image: url(bg.jpg);")
 		
 		self.setGeometry(950, 500, 500, 400)
 		self.setMaximumSize(500, 400)
@@ -29,6 +33,7 @@ class MainMenu(QMainWindow):
 		self.convertButton.clicked.connect(self.goToConverter)
 		
 		self.setUpGrid()
+		
 	
 	def setUpGrid(self):
 		grid = QGridLayout()
@@ -67,6 +72,7 @@ class MainMenu(QMainWindow):
 			converter.convertVideo(self.nameofPath)
 			try:
 				isTrue = converter.returnValue()
+				print ("converter.py:", isTrue)
 				if isTrue == True:
 					notice = DialogBox()
 					notice.setWindowTitle("CONVERSION COMPLETE")
@@ -78,11 +84,11 @@ class MainMenu(QMainWindow):
 					notice.setWindowTitle("CONVERSION COMPLETE")
 					notice.message.setText("Failed to find PSP filesystem.\nConverted video is in program folder.")
 					notice.exec()
-			except:
+			except Exception as e:
 				print("EXCEPT BLOCK")
 				notice = DialogBox()
 				notice.setWindowTitle("CONVERSION COMPLETE")
-				notice.message.setText("Failed to find PSP filesystem.\nConverted video is in program folder.")
+				notice.message.setText(e, "\n", "Converted video is in program folder.")
 				notice.exec()
 
 class DialogBox(QDialog):
