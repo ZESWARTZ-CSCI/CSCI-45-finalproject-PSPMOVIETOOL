@@ -3,16 +3,16 @@ import os
 import re
 import shutil
 
-global PSP
-PSP = False
+
 
 if __name__ == "__main__":
 	print("Woah! Don't run me directly!")
 	
 def convertVideo(fName):
-	
+	global PSP
+	PSP = False
 	#fName = re.sub(r"\s+", "_", fName)
-	os.system("ffmpeg -i {0} -y -vcodec libx264 -b:v 500k -vf scale=w=480:h=272:force_original_aspect_ratio=decrease -profile:v main -level:v 2.1 -x264-params ref=3:bframes=1 -acodec aac -b:a 128k -ac 2 -r 30 OUTPUT.mp4".format(fName))
+	os.system('ffmpeg -i "{0}" -y -vcodec libx264 -b:v 500k -vf scale=w=480:h=272:force_original_aspect_ratio=decrease -profile:v main -level:v 2.1 -x264-params ref=3:bframes=1 -acodec aac -b:a 128k -ac 2 -r 30 OUTPUT.mp4'.format(fName))
 	
 	print("\nFile converted\n")
 	
@@ -39,13 +39,15 @@ def convertVideo(fName):
 			shutil.move(newName, psPath)
 		else:
 			print("Failed to find PSP filesystem. Converted file is in program folder. \n")
-			
+		
+		print (PSP)
 		return returnValue()
 			
 	except Exception as e:
 		print ("except version:", e, "\n")
 		PSP = False
 		print("Failed to find PSP filesystem. Converted file is in program folder. \n")
+		print (PSP)
 		return returnValue()
 
 def returnValue():
