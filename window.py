@@ -1,17 +1,27 @@
 import sys
 import converter
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QPixmap, QPalette
+from PyQt6.QtGui import QPixmap, QPalette, QColor, QBrush
 from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QDialog, QDialogButtonBox, QFileDialog, QGridLayout, QVBoxLayout, QWidget, QLabel, QProgressBar
+
+# Sets the background. Ignore this
+win = QApplication([])
+
+bg = QPixmap("bg.jpg")
+bg = bg.scaled(500, 400)
+
+bgBrush = QBrush(bg)
+
+pal = QPalette()
+pal.setBrush(QPalette.ColorRole.Window, bgBrush)
+
+win.setPalette(pal)
 
 class MainMenu(QMainWindow):
 	nameofPath = "NULL"
 	def __init__(self):
 		super().__init__()
 		self.setWindowTitle("PSP MOVIE TOOL")
-		
-		# TODO: add background image
-		#self.setStyleSheet("background-image: url(bg.jpg);")
 		
 		self.setGeometry(950, 500, 500, 400)
 		self.setMaximumSize(500, 400)
