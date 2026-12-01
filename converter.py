@@ -39,6 +39,10 @@ def convertVideo(fName):
 			pspName = '/media/disk/VIDEO'
 			psPath = Path(pspName)
 			if psPath.exists():
+				doesItExist = pspName + "/" + newName
+				if os.path.isfile(doesItExist):
+					print("Overwriting")
+					os.remove(doesItExist)
 				PSP = True
 				shutil.move(newName, psPath)
 			else:
@@ -55,6 +59,10 @@ def convertVideo(fName):
 				print ("Looking for", pspName)
 				psPath = Path(pspName)
 				if psPath.exists():
+					doesItExist = pspName + "\\" + newName
+					if os.path.isfile(doesItExist):
+						print("Overwriting")
+						os.remove(doesItExist)
 					PSP = True
 					shutil.move(newName, psPath)
 					break
