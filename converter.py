@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import platform
 import re
 import shutil
 
@@ -32,13 +33,33 @@ def convertVideo(fName):
 		print("\nFilename sanitized\n")
 	
 	try:
-		pspName = '/media/disk/VIDEO'
-		psPath = Path(pspName)
-		if psPath.exists():
-			PSP = True
-			shutil.move(newName, psPath)
-		else:
-			print("Failed to find PSP filesystem. Converted file is in program folder. \n")
+        # FOR LINUX
+		if platform.system() == "Linux":
+			print("Is Linux")            
+			pspName = '/media/disk/VIDEO'
+			psPath = Path(pspName)
+			if psPath.exists():
+				PSP = True
+				shutil.move(newName, psPath)
+			else:
+				print("Failed to find PSP filesystem. Converted file is in program folder. \n")
+		
+		# FOR WINDOWS
+		if platform.system() == "Windows":
+			print("Is Windows")
+			# That's right we're gonna increment through EVERY POSSIBLE DISK DRIVE LETTER until it happens to match
+			# the PSP filesystem. I hate Windows. I hate Windows. I hate Windows. I hate Windo
+			diskChar = "D"
+			while diskChar < '[':
+				pspName = '{0}:\VIDEO'.format(diskChar)
+				print ("Looking for", pspName)
+				psPath = Path(pspName)
+				if psPath.exists():
+					PSP = True
+					shutil.move(newName, psPath)
+					break
+				else:
+					diskChar = chr(ord(diskChar) + 1)
 		
 		print (PSP)
 		return returnValue()
@@ -49,6 +70,6 @@ def convertVideo(fName):
 		print("Failed to find PSP filesystem. Converted file is in program folder. \n")
 		print (PSP)
 		return returnValue()
-
+	
 def returnValue():
 	return PSP
