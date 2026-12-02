@@ -5,17 +5,7 @@ from PyQt6.QtGui import QPixmap, QPalette, QColor, QBrush
 from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QDialog, QDialogButtonBox, QFileDialog, QGridLayout, QVBoxLayout, QWidget, QLabel, QProgressBar
 
 # Sets the background. Ignore this
-win = QApplication([])
 
-bg = QPixmap("bg.jpg")
-bg = bg.scaled(500, 400)
-
-bgBrush = QBrush(bg)
-
-pal = QPalette()
-pal.setBrush(QPalette.ColorRole.Window, bgBrush)
-
-win.setPalette(pal)
 
 class MainMenu(QMainWindow):
 	nameofPath = "NULL"
@@ -54,6 +44,7 @@ class MainMenu(QMainWindow):
 		grid.addWidget(self.convertButton, 3, 0, 1, 1)
 		
 		widget = QWidget()
+		
 		widget.setLayout(grid)
 		self.setCentralWidget(widget)
 		
@@ -121,6 +112,27 @@ class DialogBox(QDialog):
 
 def main():
 	app = QApplication(sys.argv)
+	
+	winPal = app.palette()
+	#winColor = Null
+	#winHex = winColor.name()
+	bg = QPixmap("bg.jpg")
+	bg = bg.scaled(500, 400)
+
+	bgBrush = QBrush(bg)
+
+	pal = QPalette()
+	pal.setBrush(QPalette.ColorRole.Window, bgBrush)
+
+	app.setPalette(pal)
+	app.setStyleSheet("""
+		QDialog {
+			background-color: white;
+		}
+		QFileDialog {
+			background-color: white;
+		}
+	""")
 	window = MainMenu()
 	window.show()
 	sys.exit(app.exec())
